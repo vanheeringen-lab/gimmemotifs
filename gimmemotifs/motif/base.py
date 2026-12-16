@@ -72,6 +72,7 @@ class Motif(object):
     iupac_ppm = {
         k: [int(nuc in v) / len(v) for nuc in "ACGT"] for k, v in iupac.items()
     }
+    _hash = None
 
     def __init__(self, pfm=None, ppm=None, places=4):
 
@@ -285,15 +286,15 @@ class Motif(object):
     def hash(self):
         """Return hash of motif.
 
-        This is an unique identifier of a motif, regardless of the id.
+        This is a unique identifier of a motif, regardless of the id.
 
         Returns
         -------
         str
             Hash of motif.
         """
-        if not hasattr(self, "_hash") or self._hash is None:
-            self._hash = xxhash.xxh64(self._ppm_to_str(3)).hexdigest()
+        if self._hash is None:
+            self._hash = xxhash.xxh64(self._ppm_to_str(3).encode("utf-8")).hexdigest()
 
         return self._hash
 
