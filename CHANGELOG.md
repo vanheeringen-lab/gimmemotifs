@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 ### Fixed
 
 - `gimme motif2factors` now works with orthofinder 3.1.5 
+- fixed xxhash>=4
 
 
 
